@@ -1,11 +1,10 @@
-# Modules
 Modules are extension of PJGL either external or internal. User must specify which module to use in order to create module extend PJGLModule.
 To use module do:
 ```java
 PJGL.useModule(MyModule::new); // must be factory
 ```
 
-## Creating module
+# Creating module
 ```java
 public class PrintFPSModule extends PJGLModule {
     public PrintFPSModule(PJGLCore core) {
