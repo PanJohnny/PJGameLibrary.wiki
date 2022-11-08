@@ -26,7 +26,7 @@ public class HelloWorld extends GameApplication {
 }
 ```
 
-This GameApplication actually hooks you directly into the api. The init function is called before window is visible and graphics are initialized so it should be used with caution. Now we need to register our application and run the game.
+This GameApplication actually hooks you directly into the api. The init function is called before window is visible and graphics are not initialized so it should be used with caution. Now we need to register our application and run the game.
 ```java
     public static void main(String[] args) {
         PJGL.registerApplication(new HelloWorld());
