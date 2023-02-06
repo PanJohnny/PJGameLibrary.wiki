@@ -1,0 +1,1 @@
+`pjgl.start()` should be called after adding first objects! Forgot to mention that!
