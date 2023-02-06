@@ -1,1 +1,1 @@
-Yet to be done
+Hello there! And welcome to this projects wiki.
