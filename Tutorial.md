@@ -1,3 +1,5 @@
+**This tutorial is for java-desktop implementation**
+
 # Creating your project
 [![](https://jitpack.io/v/PanJohnny/PJGameLibrary.svg)](https://jitpack.io/#PanJohnny/PJGameLibrary)
 
@@ -40,8 +42,6 @@ Meet Arnold! I've not definetelly created it because I am to lazy to animate or 
 
 ```java
 public class Arnold extends GameObject {
-    public static final Sprite<Image> SPRITE = SpriteUtil.createImageSprite("player", "/arnold.png");
-    
     // Position of Arnold on screen. (in px)
     public Position position = addComponent(new Position(this, 100, 100));
     
@@ -49,17 +49,18 @@ public class Arnold extends GameObject {
     public Size size = addComponent(new Size(this, 100, 100));
     
     // This component will make sure that Arnold gets rendered.
-    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, SPRITE));
+    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, "player"));
 }
 ```
 
 And look at that Arnold should be now rendered. But one key part is missing. We need to register Arnold to the game object manager or it won't know that it exists.
 
 ```java
-...
-pjgl.start();
+SpriteRegistry.registerImageSprite("player", "/arnold.png");
 
 pjgl.getManager().addObject(new Arnold());
+
+pjgl.start();
 ```
 
 ![image](https://user-images.githubusercontent.com/67548122/217062093-c37b4e1f-d8e3-4d15-b085-c50eac08f233.png)
@@ -93,14 +94,12 @@ After putting my artistic skills yet to another test I created this thing. It wi
 
 ```java
 public class Projectile extends GameObject {
-    public static final Sprite<Image> SPRITE = SpriteUtil.createImageSprite("projectile", "/projectile.png");
-
     // Spawn out of the screen.
     public Position position = addComponent(new Position(this, -100, -100));
 
     public Size size = addComponent(new Size(this, 20, 20));
 
-    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, SPRITE));
+    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, "projectile"));
 
     // Collider for future use
     public Collider collider = addComponent(new Collider(this));
@@ -139,7 +138,6 @@ public class Projectile extends GameObject {
 Now we need to detect left-click. Now let's return to Arnold's update and add this code.
 
 ```java
-...
 position.y = mouse.getY();
 
 if (mouse.isKeyDown(MouseAdapter.BUTTON_LEFT)) {
@@ -147,6 +145,16 @@ if (mouse.isKeyDown(MouseAdapter.BUTTON_LEFT)) {
     // Spawn new projectile. It will be shot to the right. (Queued to prevent concurrent modification)
     PJGL.getInstance().getManager().queueAddition(new Projectile(this, Position.Direction.RIGHT));
 }
+```
+
+Register the sprite back in main class:
+```java
+...
+SpriteRegistry.registerImageSprite("projectile", "/projectile.png")
+
+pjgl.getManager().addObject(new Arnold());
+
+pjgl.start();
 ```
 
 ## Keyboard
@@ -216,14 +224,12 @@ Now let's implement zombie.
 
 ```java
 public class Zombie extends GameObject {
-    public static final Sprite<Image> SPRITE = SpriteUtil.createImageSprite("projectile", "/zombie.png");
-
     // Spawn out of the screen.
     public Position position = addComponent(new Position(this, 300, 300));
 
     public Size size = addComponent(new Size(this, 60, 60));
 
-    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, SPRITE));
+    public SpriteRenderer renderer = addComponent(new SpriteRenderer(this, "zombie"));
 
     // Collider for future use
     public Collider collider = addComponent(new Collider(this));
@@ -298,12 +304,16 @@ The main method should look like this now in order to add first zombie:
         // Initialize the library with the java desktop adaptation.
         PJGL.init(new JDInitializer("My cool game window title!"));
         final PJGL pjgl = PJGL.getInstance();
-        // Start!
-        pjgl.start();
+        SpriteRegistry.registerImageSprite("player", "/arnold.png")
+        SpriteRegistry.registerImageSprite("projectile", "/projectile.png")
+        SpriteRegistry.registerImageSprite("zombie", "/zombie.png")
 
         final Arnold arnold = new Arnold();
         pjgl.getManager().addObject(arnold);
         pjgl.getManager().addObject(new Zombie(arnold));
+
+        // Start!
+        pjgl.start();
     }
 ```
 
@@ -370,6 +380,8 @@ https://github.com/PanJohnny/PJGLGameDemo/tree/wiki
 
 The final polished version:
 https://github.com/PanJohnny/PJGLGameDemo/tree/final
+
+**NOTE: github repo contains deprecated sprite handling, always use SpriteRegistry**
 
 # Screenshots
 ![image](https://user-images.githubusercontent.com/67548122/217098457-3b884fcd-31e7-4628-a7fd-7bee087dbbf0.png)
