@@ -1,3 +1,5 @@
+This is a brief introduction into more technical details for this library. If you want to follow a tutorial with java-desktop@pjgl adaptation look here: https://github.com/PanJohnny/PJGameLibrary/wiki/Tutorial
+
 # Project structure
 This project is structured to three separate parts:
 * Core
