@@ -1,1 +1,0 @@
-Hey welcome to the wiki. Check out articles that I have written.
